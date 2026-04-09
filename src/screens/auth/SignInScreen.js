@@ -2,6 +2,8 @@ import React, { useContext, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform, SafeAreaView } from 'react-native';
 import { AppContext } from '../../context/AppContext';
 import { AntDesign, FontAwesome } from '@expo/vector-icons';
+import CustomTextInput from '../../components/CustomTextInput';
+import IconButton from '../../components/IconButton';
 
 const SignInScreen = ({ navigation }) => {
   const { setIsLoggedIn } = useContext(AppContext);
@@ -26,28 +28,22 @@ const SignInScreen = ({ navigation }) => {
       >
         <Text style={styles.title}>Sign In</Text>
 
-        <View style={styles.inputContainer}>
-          <Text style={styles.label}>Email ID</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Enter your email here!"
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-            autoCapitalize="none"
-          />
-        </View>
+        <CustomTextInput
+          label="Email ID"
+          placeholder="Enter your email here!"
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          autoCapitalize="none"
+        />
 
-        <View style={styles.inputContainer}>
-          <Text style={styles.label}>Password</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Enter your password here!"
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-          />
-        </View>
+        <CustomTextInput
+          label="Password"
+          placeholder="Enter your password here!"
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+        />
 
         <TouchableOpacity 
           style={styles.forgotPasswordContainer}
@@ -67,14 +63,18 @@ const SignInScreen = ({ navigation }) => {
         </View>
 
         <View style={styles.socialButtonsContainer}>
-          <TouchableOpacity style={[styles.socialButton, styles.googleButton]}>
-            <AntDesign name="google" size={20} color="#DB4437" />
-            <Text style={styles.googleButtonText}> Google</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={[styles.socialButton, styles.facebookButton]}>
-            <FontAwesome name="facebook" size={20} color="white" />
-            <Text style={styles.facebookButtonText}> Facebook</Text>
-          </TouchableOpacity>
+          <IconButton
+            style={styles.googleButton}
+            icon={<AntDesign name="google" size={20} color="#DB4437" />}
+            text="Google"
+            textStyle={styles.googleButtonText}
+          />
+          <IconButton
+            style={styles.facebookButton}
+            icon={<FontAwesome name="facebook" size={20} color="white" />}
+            text="Facebook"
+            textStyle={styles.facebookButtonText}
+          />
         </View>
 
         <View style={styles.footerContainer}>

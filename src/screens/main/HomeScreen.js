@@ -1,8 +1,49 @@
 import React from 'react';
-import { View, Text, TextInput, ScrollView, StyleSheet, TouchableOpacity, SafeAreaView, Image } from 'react-native';
+import { View, Text, TextInput, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
 import { Feather, Ionicons } from '@expo/vector-icons';
+import HorizontalListSection from '../../components/HorizontalListSection';
+
+const CATEGORIES_DATA = [
+  { name: 'Pizza', color: '#FFDAB9' },
+  { name: 'Burgers', color: '#FFDEAD' },
+  { name: 'Steak', color: '#F4A460' }
+];
+
+const POPULAR_DATA = [
+  { name: 'Food 1', subtitle: 'By Viet Nam', price: '1$', color: '#E0DDCE' },
+  { name: 'Food 2', subtitle: 'By Viet Nam', price: '3$', color: '#D4E6D2' },
+  { name: 'Food 3', subtitle: 'By Viet Nam', price: '5$', color: '#FFDAB9' }
+];
+
+const SALE_DATA = [
+  { name: 'Food 4', subtitle: 'By Viet Nam', price: '4$', color: '#E0DDCE', discount: '10% OFF' },
+  { name: 'Food 5', subtitle: 'By Viet Nam', price: '2$', color: '#D4E6D2', discount: '20% OFF' }
+];
 
 const HomeScreen = () => {
+  const renderCategoryItem = ({ item }) => (
+    <View style={styles.categoryItem}>
+      <View style={[styles.categoryImagePlaceholder, { backgroundColor: item.color }]} />
+      <Text style={styles.categoryName}>{item.name}</Text>
+    </View>
+  );
+
+  const renderFoodItem = ({ item }) => (
+    <View style={styles.itemCard}>
+      {item.discount && (
+        <View style={styles.discountBadge}>
+          <Text style={styles.discountText}>{item.discount}</Text>
+        </View>
+      )}
+      <View style={[styles.itemImagePlaceholder, { backgroundColor: item.color }]} />
+      <View style={styles.itemDetails}>
+        <Text style={styles.itemName}>{item.name}</Text>
+        {item.subtitle && <Text style={styles.itemSubtitle}>{item.subtitle}</Text>}
+        {item.price && <Text style={styles.itemPrice}>{item.price}</Text>}
+      </View>
+    </View>
+  );
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView style={styles.container}>
@@ -20,81 +61,30 @@ const HomeScreen = () => {
           </View>
         </View>
 
-        {/* Top Categories */}
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Top Categories</Text>
-          <TouchableOpacity style={styles.filterButton}>
-            <Feather name="filter" size={16} color="#FFA500" />
-            <Text style={styles.filterText}> Filter</Text>
-          </TouchableOpacity>
-        </View>
+        <HorizontalListSection
+          title="Top Categories"
+          actionLabel=" Filter"
+          actionIcon={<Feather name="filter" size={16} color="#FFA500" />}
+          data={CATEGORIES_DATA}
+          renderItem={renderCategoryItem}
+        />
 
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoriesContainer}>
-          <View style={styles.categoryItem}>
-            <View style={[styles.categoryImagePlaceholder, { backgroundColor: '#FFDAB9' }]} />
-            <Text style={styles.categoryName}>Pizza</Text>
-          </View>
-          <View style={styles.categoryItem}>
-            <View style={[styles.categoryImagePlaceholder, { backgroundColor: '#FFDEAD' }]} />
-            <Text style={styles.categoryName}>Burgers</Text>
-          </View>
-          <View style={styles.categoryItem}>
-            <View style={[styles.categoryImagePlaceholder, { backgroundColor: '#F4A460' }]} />
-            <Text style={styles.categoryName}>Steak</Text>
-          </View>
-        </ScrollView>
+        <HorizontalListSection
+          title="Popular Items"
+          actionLabel="View all"
+          data={POPULAR_DATA}
+          renderItem={renderFoodItem}
+        />
 
-        {/* Popular Items */}
-        <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Popular Items</Text>
-          <TouchableOpacity>
-            <Text style={styles.viewAllText}>View all</Text>
-          </TouchableOpacity>
-        </View>
-
-        <View style={styles.itemsGrid}>
-          {/* Card 1 */}
-          <View style={styles.itemCard}>
-            <View style={[styles.itemImagePlaceholder, { backgroundColor: '#E0DDCE' }]} />
-            <View style={styles.itemDetails}>
-              <Text style={styles.itemName}>Food 1</Text>
-              <Text style={styles.itemSubtitle}>By Viet Nam</Text>
-              <Text style={styles.itemPrice}>1$</Text>
-            </View>
-          </View>
-          {/* Card 2 */}
-          <View style={styles.itemCard}>
-            <View style={[styles.itemImagePlaceholder, { backgroundColor: '#D4E6D2' }]} />
-            <View style={styles.itemDetails}>
-              <Text style={styles.itemName}>Food 2</Text>
-              <Text style={styles.itemSubtitle}>By Viet Nam</Text>
-              <Text style={styles.itemPrice}>3$</Text>
-            </View>
-          </View>
-        </View>
-
-        {/* Repeated Popular Items for Layout Match */}
-        <View style={[styles.sectionHeader, { marginTop: 24 }]}>
-          <Text style={styles.sectionTitle}>Popular Items</Text>
-          <TouchableOpacity>
-            <Text style={styles.viewAllText}>View all</Text>
-          </TouchableOpacity>
-        </View>
-
-        <View style={styles.itemsGrid}>
-          {/* Card 3 */}
-          <View style={styles.itemCard}>
-            <View style={styles.discountBadge}>
-              <Text style={styles.discountText}>10% OFF</Text>
-            </View>
-            <View style={[styles.itemImagePlaceholder, { backgroundColor: '#E0DDCE' }]} />
-          </View>
-          {/* Card 4 */}
-          <View style={styles.itemCard}>
-            <View style={[styles.itemImagePlaceholder, { backgroundColor: '#D4E6D2' }]} />
-          </View>
-        </View>
-
+        <HorizontalListSection
+          title="Sale-off Items"
+          actionLabel="View all"
+          data={SALE_DATA}
+          renderItem={renderFoodItem}
+        />
+        
+        {/* Add bottom spacing to clear tab bar if needed */}
+        <View style={{ height: 40 }} />
       </ScrollView>
     </SafeAreaView>
   );
@@ -141,33 +131,6 @@ const styles = StyleSheet.create({
   searchIcon: {
     marginLeft: 8,
   },
-  sectionHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    marginTop: 24,
-    marginBottom: 16,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-  filterButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  filterText: {
-    color: '#FFA500',
-    fontWeight: '600',
-  },
-  viewAllText: {
-    color: '#FFA500',
-    fontWeight: '600',
-  },
-  categoriesContainer: {
-    paddingLeft: 16,
-  },
   categoryItem: {
     alignItems: 'center',
     marginRight: 16,
@@ -182,13 +145,8 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#333',
   },
-  itemsGrid: {
-    flexDirection: 'row',
-    paddingHorizontal: 16,
-    justifyContent: 'space-between',
-  },
   itemCard: {
-    width: '48%',
+    width: 150,
     backgroundColor: '#FFF',
     borderRadius: 12,
     padding: 8,
@@ -197,6 +155,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
     shadowOffset: { width: 0, height: 2 },
+    marginRight: 16,
   },
   itemImagePlaceholder: {
     width: '100%',
